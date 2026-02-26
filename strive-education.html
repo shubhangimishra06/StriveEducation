@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strive Education – Tutoring & Academic Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf8f2;
+    --warm-white: #fffcf8;
+    --dark: #1c1a17;
+    --brown: #3d2b1f;
+    --sage: #7a9e7e;
+    --sage-light: #d4e6d5;
+    --terracotta: #c96a3a;
+    --terracotta-light: #f5ddd0;
+    --gold: #d4a843;
+    --text-muted: #7a6f65;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(253,248,242,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(60,40,20,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--terracotta); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-cta {
+    background: var(--terracotta);
+    color: white !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--brown) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .hero-bg-circle.c1 { width: 600px; height: 600px; background: var(--terracotta); top: -150px; right: -100px; }
+  .hero-bg-circle.c2 { width: 300px; height: 300px; background: var(--sage); bottom: 50px; left: 5%; }
+
+  .hero-text { animation: fadeUp 0.9s ease both; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--terracotta-light);
+    color: var(--terracotta);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: '✦'; font-size: 0.7rem; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  h1 em { color: var(--terracotta); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(201,106,58,0.35);
+  }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(61,43,31,0.3); }
+  .btn-secondary {
+    color: var(--brown);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 2px solid var(--brown);
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { background: var(--brown); color: white; }
+
+  .hero-visual {
+    animation: fadeUp 0.9s 0.2s ease both;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .hero-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.6rem 2rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+  }
+  .hero-card:hover { transform: translateY(-4px); }
+  .hero-card-row { display: flex; gap: 1rem; }
+  .hero-card.small { flex: 1; }
+  .card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--brown); margin-bottom: 0.3rem; }
+  .card-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+  .stat-badge {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 1.8rem;
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--terracotta); font-weight: 700; }
+  .stat-label { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 6rem 5%; }
+  .section-tag {
+    display: inline-block;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--brown);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--terracotta); font-style: italic; }
+  .section-sub { font-size: 1rem; color: var(--text-muted); line-height: 1.7; max-width: 560px; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-box {
+    background: linear-gradient(135deg, var(--terracotta-light) 0%, var(--sage-light) 100%);
+    border-radius: 30px;
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-box::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: var(--terracotta);
+    opacity: 0.1;
+    border-radius: 50%;
+    bottom: -50px; right: -50px;
+  }
+  .about-float-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .about-float-badge .num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--terracotta); font-weight: 700; }
+  .about-float-badge .lbl { font-size: 0.8rem; color: var(--text-muted); }
+  .values-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .values-list li {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    font-size: 0.95rem; color: var(--dark); line-height: 1.5;
+  }
+  .values-list li::before { content: '✓'; color: var(--sage); font-weight: 700; font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream); }
+  .services-header { text-align: center; margin-bottom: 3.5rem; }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .service-card.featured {
+    background: var(--brown);
+    color: white;
+  }
+  .service-card.featured .card-title { color: white; }
+  .service-card.featured .card-desc { color: rgba(255,255,255,0.7); }
+  .service-card.featured .service-icon { background: rgba(255,255,255,0.1); }
+  .service-icon {
+    width: 56px; height: 56px;
+    background: var(--terracotta-light);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-card .card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.7rem; }
+  .service-card .card-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem; }
+  .service-card.featured .card-desc { color: rgba(255,255,255,0.65); }
+  .service-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--terracotta);
+    background: var(--terracotta-light);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    display: inline-block;
+  }
+  .service-card.featured .service-tag { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--brown);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  #contact .section-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
+  #contact .section-title { color: white; }
+  #contact .section-sub { color: rgba(255,255,255,0.65); }
+  .contact-details { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-item span { font-size: 0.95rem; color: rgba(255,255,255,0.75); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  label { font-size: 0.82rem; color: rgba(255,255,255,0.6); font-weight: 500; letter-spacing: 0.04em; }
+  input, select, textarea {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.35); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.12);
+  }
+  select option { background: var(--brown); color: white; }
+  textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(201,106,58,0.4);
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,168,67,0.4); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem 5%;
+    font-size: 0.85rem;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #home, #about, #contact { grid-template-columns: 1fr; gap: 2.5rem; }
+    #home { padding-top: 7rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-card-row { flex-direction: column; }
+    .hero-visual { display: none; }
+    nav { padding: 1rem 4%; }
+    .nav-links { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Strive <span>Education</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Session</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+
+  <div class="hero-text">
+    <div class="hero-eyebrow">Academic Tutoring &amp; Support</div>
+    <h1>Help your child <em>strive</em> and succeed</h1>
+    <p class="hero-sub">Personalised tutoring that builds confidence, closes gaps, and ignites a love for learning — for students of all ages and abilities.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book a Free Consult</a>
+      <a href="#services" class="btn-secondary">Our Programs</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card stat-badge">
+      <div class="stat-num">95%</div>
+      <div class="stat-label">of students see improvement within the first month</div>
+    </div>
+    <div class="hero-card-row">
+      <div class="hero-card small">
+        <div class="card-icon">📚</div>
+        <div class="card-title">All Subjects</div>
+        <div class="card-desc">Maths, English, Science &amp; more</div>
+      </div>
+      <div class="hero-card small">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Personalised</div>
+        <div class="card-desc">Tailored to every student's needs</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-icon">⭐</div>
+      <div class="card-title">Trusted by Families</div>
+      <div class="card-desc">Experienced tutors who truly care about your child's growth and wellbeing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-img-box">🎓</div>
+    <div class="about-float-badge">
+      <div class="num">5+</div>
+      <div class="lbl">Years helping<br>students thrive</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-tag">About Us</div>
+    <h2 class="section-title">We believe every student <em>can</em> learn</h2>
+    <p class="section-sub">At Strive Education, we're passionate about unlocking each student's potential. We create a warm, supportive environment where students feel safe to ask questions, make mistakes, and grow.</p>
+    <ul class="values-list">
+      <li>Patient, experienced tutors who meet students where they are</li>
+      <li>Small group and one-on-one sessions available</li>
+      <li>Regular progress updates for parents and caregivers</li>
+      <li>Flexible scheduling to suit your family's busy life</li>
+      <li>Focus on building lasting skills — not just exam results</li>
+    </ul>
+    <br>
+    <a href="#contact" class="btn-primary">Get in Touch</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-tag">Our Programs</div>
+    <h2 class="section-title">How we can <em>help</em></h2>
+    <p class="section-sub">Whether your child needs a confidence boost or extra challenge, we have a program that fits.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📖</div>
+      <div class="card-title">One-on-One Tutoring</div>
+      <div class="card-desc">Fully personalised sessions focused on your child's specific gaps and goals. The fastest way to see results.</div>
+      <span class="service-tag">Most Popular</span>
+    </div>
+
+    <div class="service-card featured">
+      <div class="service-icon">👥</div>
+      <div class="card-title">Small Group Sessions</div>
+      <div class="card-desc">Learn with peers in a collaborative setting. Great for social learners and a more affordable option for families.</div>
+      <span class="service-tag">Great Value</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <div class="card-title">Exam Preparation</div>
+      <div class="card-desc">Targeted coaching for NAPLAN, HSC, VCE, and other assessments. Build skills, strategies, and confidence.</div>
+      <span class="service-tag">High Impact</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔢</div>
+      <div class="card-title">Maths & Numeracy</div>
+      <div class="card-desc">From foundational number sense through to advanced calculus — we make maths click for every student.</div>
+      <span class="service-tag">K–12</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <div class="card-title">English & Literacy</div>
+      <div class="card-desc">Reading comprehension, creative writing, essay skills, and verbal reasoning — we cover it all.</div>
+      <span class="service-tag">K–12</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <div class="card-title">Science & STEM</div>
+      <div class="card-desc">Physics, Chemistry, Biology, and integrated STEM projects that spark curiosity and critical thinking.</div>
+      <span class="service-tag">Years 7–12</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Ready to <em>start</em>?</h2>
+    <p class="section-sub">Book a free 20-minute consultation and let's find the right program for your child.</p>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <span>hello@striveeducation.com.au</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <span>0400 000 000</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <span>Australia-wide · Online &amp; in-person available</span>
+      </div>
+    </div>
+  </div>
+
+  <form class="contact-form" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Parent / Guardian Name</label>
+        <input type="text" placeholder="Jane Smith">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@email.com">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="04XX XXX XXX">
+      </div>
+      <div class="form-group">
+        <label>Student's Year Level</label>
+        <select>
+          <option value="">Select year level…</option>
+          <option>Kindy – Year 2</option>
+          <option>Year 3 – 6</option>
+          <option>Year 7 – 9</option>
+          <option>Year 10 – 12</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Subject(s) Needed</label>
+      <select>
+        <option value="">Select subject…</option>
+        <option>Maths</option>
+        <option>English</option>
+        <option>Science</option>
+        <option>Multiple subjects</option>
+        <option>Exam prep</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tell us about your child (optional)</label>
+      <textarea placeholder="Any specific challenges, goals, or questions you have…"></textarea>
+    </div>
+    <button type="submit" class="form-submit">Send Enquiry ✦</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>Strive Education</strong> · Built with care for every student's journey</p>
+</footer>
+
+<script>
+  // Smooth fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.7s ease both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .hero-card, .values-list li, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Enquiry Sent!';
+    btn.style.background = '#7a9e7e';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry ✦';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
